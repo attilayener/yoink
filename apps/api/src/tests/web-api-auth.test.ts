@@ -58,6 +58,8 @@ const disabledRateLimit: RateLimitConfig = {
   authLoginTimeWindow: '15 minutes',
   signupMax: 5,
   signupTimeWindow: '1 hour',
+  invitationMax: 10,
+  invitationTimeWindow: '15 minutes',
 };
 
 describe('web API auth', () => {

@@ -81,6 +81,8 @@ const loadRateLimitConfig = (): RateLimitConfig => {
     authLoginTimeWindow: process.env.RATE_LIMIT_AUTH_LOGIN_WINDOW ?? '15 minutes',
     signupMax: parseInt(process.env.RATE_LIMIT_SIGNUP_MAX ?? '5', 10),
     signupTimeWindow: process.env.RATE_LIMIT_SIGNUP_WINDOW ?? '1 hour',
+    invitationMax: parseInt(process.env.RATE_LIMIT_INVITATION_MAX ?? '10', 10),
+    invitationTimeWindow: process.env.RATE_LIMIT_INVITATION_WINDOW ?? '15 minutes',
   };
 };
 

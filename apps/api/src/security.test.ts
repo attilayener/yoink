@@ -16,6 +16,8 @@ const defaultRateLimitConfig: RateLimitConfig = {
   authLoginTimeWindow: '15 minutes',
   signupMax: 5,
   signupTimeWindow: '1 hour',
+  invitationMax: 10,
+  invitationTimeWindow: '15 minutes',
 };
 
 const createTestConfig = (overrides?: Partial<AppConfig>): AppConfig => ({

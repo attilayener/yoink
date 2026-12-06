@@ -22,6 +22,8 @@ const rateLimitBase = {
   authLoginTimeWindow: '15 minutes' as const,
   signupMax: 5,
   signupTimeWindow: '1 hour' as const,
+  invitationMax: 10,
+  invitationTimeWindow: '15 minutes' as const,
 };
 
 const tightIpLimit: RateLimitConfig = {

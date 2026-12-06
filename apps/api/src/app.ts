@@ -169,6 +169,8 @@ const defaultRateLimitConfig: RateLimitConfig = {
   authLoginTimeWindow: '15 minutes',
   signupMax: 5,
   signupTimeWindow: '1 hour',
+  invitationMax: 10,
+  invitationTimeWindow: '15 minutes',
 };
 
 export const createApp = async (deps: AppDependencies) => {
@@ -360,6 +362,7 @@ export const createApp = async (deps: AppDependencies) => {
     validateInvitation: deps.validateInvitation,
     acceptInvitation: deps.acceptInvitation,
     authMiddleware,
+    rateLimitConfig,
   });
 
   // Signup routes - only registered if webauthn config is provided

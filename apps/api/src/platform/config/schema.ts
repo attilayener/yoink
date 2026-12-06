@@ -108,6 +108,9 @@ export const RateLimitConfigSchema = z.object({
   // Rate limit for signup/passkey registration (abuse prevention)
   signupMax: z.number().default(5),
   signupTimeWindow: z.string().default('1 hour'),
+  // Rate limit for invitation code validation/acceptance (guessing prevention)
+  invitationMax: z.number().default(10),
+  invitationTimeWindow: z.string().default('15 minutes'),
 });
 
 // Log level enum matching Pino's levels

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+﻿import { describe, it, expect, beforeEach } from 'vitest';
 import Fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';
 import cookie from '@fastify/cookie';
@@ -91,6 +91,8 @@ describe('auth routes', () => {
     authLoginTimeWindow: '15 minutes',
     signupMax: 5,
     signupTimeWindow: '1 hour',
+  invitationMax: 10,
+  invitationTimeWindow: '15 minutes',
   };
 
   beforeEach(async () => {

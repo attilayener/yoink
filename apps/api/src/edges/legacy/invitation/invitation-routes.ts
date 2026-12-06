@@ -6,6 +6,7 @@ import type { InvitationService } from '../../../access/domain/index.js';
 import type { MembershipService } from '../../../access/application/handle-membership.js';
 import type { OrganizationService } from '../../../access/application/handle-organization.js';
 import type { UserService } from '../../../access/application/handle-user.js';
+import type { RateLimitConfig } from '../../../platform/config/schema.js';
 import type { AuthMiddleware } from '../../_shared/auth/auth-middleware.js';
 import { handleAcceptInvitation } from '../../../access/application/handle-accept-invitation.js';
 import { handleValidateInvitation } from '../../../access/application/handle-validate-invitation.js';
@@ -34,6 +35,7 @@ export type InvitationRoutesDependencies = {
     command: Parameters<typeof handleAcceptInvitation>[0]
   ) => ReturnType<typeof handleAcceptInvitation>;
   authMiddleware: AuthMiddleware;
+  rateLimitConfig: RateLimitConfig;
 };
 
 const isPublicRoute = (request: FastifyRequest): boolean => {
@@ -52,6 +54,7 @@ export const registerInvitationRoutes = async (
     validateInvitation,
     acceptInvitation,
     authMiddleware,
+    rateLimitConfig,
   } = deps;
 
   const invitations = implement(invitationOrpcContract).$context<OrpcHttpContext>();
@@ -167,18 +170,24 @@ export const registerInvitationRoutes = async (
 
     const mount = (
       method: 'GET' | 'POST' | 'DELETE',
-      url: string
+      url: string,
+      config?: { rateLimit?: { max: number; timeWindow: string } }
     ) => {
       invitationApp.route({
         method,
         url,
+        ...(config ? { config } : {}),
         handler: async (request, reply) => dispatchOrpc(handler, request, reply),
       });
     };
 
+    const invitationRateLimit = rateLimitConfig.enabled
+      ? { rateLimit: { max: rateLimitConfig.invitationMax, timeWindow: rateLimitConfig.invitationTimeWindow } }
+      : undefined;
+
     mount('POST', '/api/invitations');
-    mount('POST', '/api/invitations/validate');
-    mount('POST', '/api/invitations/accept');
+    mount('POST', '/api/invitations/validate', invitationRateLimit);
+    mount('POST', '/api/invitations/accept', invitationRateLimit);
     mount('GET', '/api/organizations/:organizationId/invitations');
     mount('DELETE', '/api/invitations/:invitationId');
   });

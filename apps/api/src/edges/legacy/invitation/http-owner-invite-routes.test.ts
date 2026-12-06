@@ -80,6 +80,8 @@ const disabledRateLimit = {
   authLoginTimeWindow: '15 minutes',
   signupMax: 5,
   signupTimeWindow: '1 hour',
+  invitationMax: 10,
+  invitationTimeWindow: '15 minutes',
 } as const;
 
 type PinoLogLine = {
@@ -970,6 +972,7 @@ describe('owner invite storage failures log the original cause', () => {
           sessionCookieName: TEST_SESSION_COOKIE,
         })
       ),
+      rateLimitConfig: disabledRateLimit,
     });
     await failingApp.ready();
 
